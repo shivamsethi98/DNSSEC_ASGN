@@ -1,0 +1,136 @@
+; File written on Wed Apr 22 18:42:08 2026
+; dnssec-signzone version 9.20.22
+edu.			3600	IN SOA	ns1.edu. admin.ns1.edu. (
+					2008111003 ; serial
+					28800      ; refresh (8 hours)
+					7200       ; retry (2 hours)
+					2419200    ; expire (4 weeks)
+					86400      ; minimum (1 day)
+					)
+			3600	RRSIG	SOA 8 1 3600 (
+					20260522121208 20260422121208 30070 edu.
+					Mn14zuouoXi+n2YBu2KaD3yMUAkeSMXp60Ec
+					BaFY0dAXYXbZKgNW4jUm+P/T2HUsbByt783t
+					WpdaljiF+WArDFT/zST0emSSwyA6cdP0EHGg
+					FCJDwUttk3ZghN1FFVd61T2VCBUGq+5Rlj/a
+					aMJwggfmDJkhN483T3TOoJCUQos= )
+			3600	NS	ns1.edu.
+			3600	RRSIG	NS 8 1 3600 (
+					20260522121208 20260422121208 30070 edu.
+					PT5W4xz6bCMFlie1YqsuDddAkaxkUr7Y+Lo3
+					Sa0WbPiIqxYAgY+uuGMtgGwfbd92348ned38
+					F6MG8675AhP747EYwiB3leVL+oqCegPMGPe5
+					Vpac7fmPirXzQ9PQZEsQ0INv6ZmlDCAHousF
+					gbldNuCThj39TSc/nB5Xm921Y7k= )
+			3600	NSEC	example.edu. NS SOA RRSIG NSEC DNSKEY
+			3600	RRSIG	NSEC 8 1 3600 (
+					20260522121208 20260422121208 30070 edu.
+					LNEpdDgXdVMQzeLnJQDh9BTDm3g5nMlgWT7d
+					bGLKFJPL+h0xDMqkF5gKtgm79AkArKO+hoYZ
+					ZSFtFwOWnf0CS3uNxA31QultfPZFpULDTOL4
+					NlThMp4bQFx2NEI0SKaZt75IQ573muulWJ44
+					r282rIyj/bHF9tp74wjNTpj+br4= )
+			3600	DNSKEY	256 3 8 (
+					AwEAAaHHZVlgUInjvgj48tC0cq2UrpFQ3/gN
+					xbT/exGvZDy1HDA4BERmQnJUWw02AYmF2bcP
+					fTv1jb47OXRVOwTdkEWVxo1hgnaAeHXJ1iSb
+					Tu+K8HJ6i6zlF8WBsJ54KkrwT5rpEbel4vl7
+					6Nj+AKzNjP7y1Hny5Q2dxe10Q7zOFMAX
+					) ; ZSK; alg = RSASHA256 ; key id = 30070
+			3600	DNSKEY	257 3 8 (
+					AwEAAbLjFeo4+2Tnr7Gho413YkBTFEgMp/Ic
+					OgVSqkgFlHDUo5MgwQwWNpPHY7N7Opd+gjY4
+					BY7MVALlY5uzIpuol6aLngTCJB8cdbYLKaTl
+					YxgePOlJieWXfF0Fi1igx7yUfkcdNfccg6qj
+					akGtbaBNhacCzNF4pZn1ccF5g+ruvdDDa1kK
+					cSWnbcc8EARuo9pLNJWC3eM80PCf09PrqHBn
+					iE65pCeFne2NMxoynKl1knm2pO24dpaTlz20
+					AJbINQDyJ3Oe5bQr8Z9ZsK6ROnLtv8QoA1l1
+					cxBJOkttyY5ylLSu5G9jtIRrD9boaFm6dkaK
+					x//l9Dln7Qlye/0vPUd3/58=
+					) ; KSK; alg = RSASHA256 ; key id = 55091
+			3600	RRSIG	DNSKEY 8 1 3600 (
+					20260522121208 20260422121208 30070 edu.
+					SsrihTU187y+/I8dU1OgeAcVHiCsdaLXNdm5
+					y6zvYgq4nFK9aiI5xD3JoQnJHp+hzukc8fpS
+					j/Jf0CU2QmHBITy5NAglMYXIwKi03RhFuGLE
+					L5lNFjfBFUG7TgSNmkfSzkKCX0k0SC5w/o7J
+					nrpwK+l78ov68Ulm/MuTChPgBwk= )
+			3600	RRSIG	DNSKEY 8 1 3600 (
+					20260522121208 20260422121208 55091 edu.
+					LN8l6rbeOpwncfSQ355gMB5hH4WgCyiQ8Yqs
+					vEjXV1me/vGMXqZhMOKz+xQ1jSaggSeokyWF
+					GaakW6xfaza1urtnT+1hSjov8ouUakkfPacC
+					UskH3o99hYmTt66tH2/XsjxiaCBY9oDbeoFO
+					17zTTfRqIkkOlUZa7rbG1sxKQuAQLV8uw1d4
+					kJg0d83tmo6Q0qp+LnnkI5WTmaN9zp3DuAlO
+					Nq6a5E0idpjeb/6HT5UsnD6R/HhPjlG4nYUR
+					lmEKd0pSg6WiKFVtO+GA+OGFu9lTWXGDPq0C
+					0DcuKXTSxRKUDQtrDjKBNjX36DtZdqmAWrfG
+					DyJAq3Xw98UXtXTQYw== )
+example.edu.		3600	IN NS	ns.example.edu.
+			3600	DS	8206 8 2 (
+					689629C79179D19A0A81EF9A2AC5C0251D49
+					4AD2F4D8BE796F7B76422DADBAA1 )
+			3600	RRSIG	DS 8 2 3600 (
+					20260522121208 20260422121208 30070 edu.
+					jqAhsvltDTUjXHwesxQp4M/iRqNkIpkw0GFS
+					yXgWlIy9q8QWculrdSZnROs34Zg8VHRaOe4p
+					9RVsmkqqZgYog4LQu6mEcZKnkXXF0NpDxZGj
+					rZV4FAP0aABOZitGzIVhysFwe3wyw3pap0wo
+					zwpqBvhtASNnzj68XS3LfnnJZmU= )
+			3600	NSEC	ns1.edu. NS DS RRSIG NSEC
+			3600	RRSIG	NSEC 8 2 3600 (
+					20260522121208 20260422121208 30070 edu.
+					ERcPtvL+kZA+owrge5ruQq3SKODZRS33RUI7
+					gu8qDigkzWHYH31dikm/w+szuaIIvrdAAhG3
+					TS3mKu1SnCdB7I7qxY6BX0YP+uwz1exhCc4f
+					s1cch86x9P4jMc2meG0TlCUMc7G+iKMw08ue
+					gjm1/jGdnEfesdxsmonrXK04pkM= )
+ns.example.edu.		3600	IN A	10.9.0.65
+ns1.edu.		3600	IN A	10.9.0.60
+			3600	RRSIG	A 8 2 3600 (
+					20260522121208 20260422121208 30070 edu.
+					UiOQutxjio2XMisgb9m+Is9ZsCB1bYLDMdnY
+					trpXObGzVAA+GlXVjOzOGpPoQB8IOX/99aFb
+					RW6KybRjJL4M+6FoBUXVMvyLizqcJif+TVQO
+					NrLkz5eQIXtFqsdxY1EJo6y4HjGARzZk/3W8
+					I3C1JyYaAv+BZfvR/YVLBMaWG+M= )
+			3600	NSEC	smith2022.edu. A RRSIG NSEC
+			3600	RRSIG	NSEC 8 2 3600 (
+					20260522121208 20260422121208 30070 edu.
+					nPFXhUXmvPMSVWmgZbGcZm80eRhlrsVO6Oln
+					oGz0Rr+603dLmTLR27SexRfFarc4bKK7ViKR
+					DUKoKtUXu4NZMU4YXvL4BPEXPxObHJWgPSEb
+					jZQY+rAggiM2hD8yLz+s7yRoR8/maXnDwZHt
+					V5ISlNOII4Gv6ZmDWgR93YDdqf8= )
+smith2022.edu.		3600	IN NS	ns.smith2022.edu.
+			3600	DS	37285 8 2 (
+					11B988372DC7409DFC836C61C449C6F943FE
+					F123D3FDC7C592006E863AED648C )
+			3600	RRSIG	DS 8 2 3600 (
+					20260522121208 20260422121208 30070 edu.
+					B8GKRBYo7IzmsPRspinX/ww6LUgckTmr8V1S
+					FKz5WQRBOFuOcHKXLAUKylPfMz/by231Ekae
+					RxevooUoHq+6uJWOqVjsTIR3jcsRXwvdfwE1
+					eZmFQ7SemZvWSceZynJoOdESWVTcpvXNiXoU
+					hAuf4bzQejkdnFPrTEy5M9CFdqE= )
+			3600	NSEC	syr.edu. NS DS RRSIG NSEC
+			3600	RRSIG	NSEC 8 2 3600 (
+					20260522121208 20260422121208 30070 edu.
+					D/kviDqrny7h/hDokWDuEQK+P5tt5rBhUlZc
+					NOSTU3JmQpsohlZ9dDTRRfVBd67P7ODnp0S1
+					pHE8unmt2YG+NnzjOiDgzcpshqac5v3cJkB6
+					++MKjRzS6sQ5TZ5zWpeqBlAznHg+1x/+178S
+					MPjbptmftc6CpG1f8b/jndwK1no= )
+ns.smith2022.edu.	3600	IN A	10.9.0.66
+syr.edu.		3600	IN NS	ns1.syr.edu.
+			3600	NSEC	edu. NS RRSIG NSEC
+			3600	RRSIG	NSEC 8 2 3600 (
+					20260522121208 20260422121208 30070 edu.
+					GlsIiUhml050zLjwZqOltp8yyiQjhg9xQ6Ek
+					dVikGib6hD6AbksBAzQYqE6g7AsshJ8Tm6J2
+					Eyu1UTJCgd0nI6+f87vlKtpk0T3tOfUVkABy
+					2YUGyV4lhH4khLS9TBg3dIuSUsvbA4ZbsQIB
+					sZRppkhMqlvyzYTcLkVK/Wb8IEI= )
+ns1.syr.edu.		3600	IN A	128.230.12.8

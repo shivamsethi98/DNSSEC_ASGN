@@ -1,0 +1,15 @@
+$TTL 3D
+.       IN      SOA   root-ns1.net. admin.root-ns1.net. (
+                2008111002
+                8H
+                2H
+                4W
+                1D)
+.                       IN      NS	root-ns1.net.
+root-ns1.net.           IN      A       10.9.0.30
+
+
+; Secure delegation for edu TLD
+edu.                    IN      NS   ns1.edu.
+ns1.edu.                IN      A    10.9.0.60
+edu.			IN DS 55091 8 2 360DF62B7A8B901EEADAE47AFC25C81AAEB4BFAEFA03FD446D9B8A2D CCA62AAA

@@ -1,0 +1,142 @@
+; File written on Wed Apr 22 18:40:54 2026
+; dnssec-signzone version 9.20.22
+example.edu.		259200	IN SOA	ns.example.edu. admin.example.edu. (
+					2008111002 ; serial
+					28800      ; refresh (8 hours)
+					7200       ; retry (2 hours)
+					2419200    ; expire (4 weeks)
+					86400      ; minimum (1 day)
+					)
+			259200	RRSIG	SOA 8 2 259200 (
+					20260522121054 20260422121054 45111 example.edu.
+					RPTeBmiVgBQJ68/mFxqZqUtAT+7E+l7ZmlIH
+					bxvcQdTiiu0IGg4mGXl3kMWHjnKQUvSmfyWy
+					M25jZiA7avrP2pwvLDMw6HqL6XzMcA0x1IYQ
+					dH4lmDN0H2BUUYLiAgWpaI9FMGMxeG8gR/3Q
+					2JA+u8tmXYTNgIW5XcoQYxOxOZg= )
+			259200	NS	ns.example.edu.
+			259200	RRSIG	NS 8 2 259200 (
+					20260522121054 20260422121054 45111 example.edu.
+					MyTXvosUbTVqSeyNHX0X1u1Qnuw/OE3OIEBp
+					suN4ZHG95+W1hD/U7Uvl6TDpJ/C4bL+OHTXG
+					MS9rON1vhzplUjO+rILYJ32yiAaLlvcsqyOD
+					H6EHhxIs4D/V/7mWMV7rvsfgJ6AYj/Mx8eSQ
+					POQRlRjSkXZk7lFXhNwZ2L/OXhY= )
+			259200	A	1.2.3.5
+			259200	RRSIG	A 8 2 259200 (
+					20260522121054 20260422121054 45111 example.edu.
+					GlcTDi8C46IpOHCJcz3OfbGIcwlqzT1KbWru
+					QPOBeIamNXVaF1Ub+QhOyI5DYpGP5XkpbgNw
+					qxwTzs1Nzskp374z26R4AZAtJH2i6f6DKx+Q
+					wnLPBAFILQaRdz8WGNDEd0QByYyzYeaI+Ey8
+					TAGAMSwJrc2eoV/DA5PQFDZ3s50= )
+			86400	NSEC	*.example.edu. A NS SOA RRSIG NSEC DNSKEY
+			86400	RRSIG	NSEC 8 2 86400 (
+					20260522121054 20260422121054 45111 example.edu.
+					NHN2ojdbyUhDGayhE+AmSfmuS/P1Q281/n9w
+					yGyo0+qMLo+hhTi0gM3Lj5j3v10TPnfRayar
+					/qL/hnASnPwoGLzr8BrIKWv20p4wCFysikJS
+					BXNOD7ypHSxrXD+kKoqxWmU4l0N0GE84thMq
+					J81HMC7XMPdM5M97NO5U+ZufRPw= )
+			259200	DNSKEY	256 3 8 (
+					AwEAAcDb5obTER19Al+E9j7VkBK+CFLkRavt
+					cHLvJ4AUawZM0SqGvynvorOsyMdj9ypRTDKU
+					qPNBKQXfZrajO7RiRqvnyN64znuYtl4+48Ya
+					2DrybBZveGUWiwgWwEsBhGHCUAJs+0DELhjE
+					6QZsD/mZAf2fQ5LyfF4Tk9IdxKx+OXzv
+					) ; ZSK; alg = RSASHA256 ; key id = 45111
+			259200	DNSKEY	257 3 8 (
+					AwEAAZh5JaJFZkVI6sWZ1fs/ouKD02waKJhD
+					ZCm0jByjktTf1i2Y6QxsHzKd1aZRduaLTC6+
+					8hPmhaWCN1wYew5iyPmjIkQwsBh/l/R211+a
+					Yj7Zutlcq+if5C6Xm2vA4KMx5OraGMkFwJCD
+					VB5BRtRTPN00S1dV+PhSoKZi/VF2as8HMTUE
+					Wyr7blZLeZqdTpJ2HmOiI6RmOetU+AcvbF9K
+					VbzVpX9XGuAw8QxGd1QKft4FDYxWjV1ecLxL
+					y85mDZ7h91IOlQADQdd6gEc2cGPpofE5T8yF
+					TE86RTVzm1UP/gDMRQaTWyevdX9p+ZVHk2xt
+					z8AIEjVoXenoNsDoMRmEf78=
+					) ; KSK; alg = RSASHA256 ; key id = 8206
+			259200	RRSIG	DNSKEY 8 2 259200 (
+					20260522121054 20260422121054 45111 example.edu.
+					hwWIxCk1tNBheGcHND3hxzwKPJw4ohmlC3rc
+					69ntbHSr4zgC95hqTyzNEl2UvjJuKUwBaA3I
+					cbXMG3aMl7pzm0dydpagyevCzoJJU3g7fu5i
+					iJUfuXUQJWDQ9adf9crAdXMBOPm3zS5r5Kfx
+					Ful2IrgyZk1g0gz+TZRnsJj1N54= )
+			259200	RRSIG	DNSKEY 8 2 259200 (
+					20260522121054 20260422121054 8206 example.edu.
+					ZHeEy5+tbFSxbA51feTM0Xf9nRj2EEJP+MdG
+					OmiNB30A0EvM3J+oWxcN3uxtEAyq7ET21+MO
+					d9menGy/ve6X7E+XfuFjrjdyqFSf/OwLF9C0
+					tckCLyyHzjNq40/0po/YjuP1yaAoxkSOmeqc
+					XmCqmjQzd92c4r9Dfdk7J4XQbcIyzCjKYlbd
+					Hfgic2ZlibV+0sXZH1XOqMCwzOl9NPjwo/7D
+					qKwjRod5kU+vyI5EjZ9St49ebZ9UktBzVE2A
+					+u7wcMg0H+l0Fpg8Xk3HLRf5taITfFXcUyHQ
+					qp0FX3HburXtnN73G9oN7PUImifXRW/B6Gd3
+					QPYg+C3l5xBltQABMA== )
+*.example.edu.		259200	IN A	1.2.3.7
+			259200	RRSIG	A 8 2 259200 (
+					20260522121054 20260422121054 45111 example.edu.
+					SIq9YRd9j+Xy8wzn4tNYga5R+jH9zOMZ1pwf
+					OwWjiCE8PdIP1DjS6JoEeBbPcyuutXNE8f37
+					gItEQX9x4goN4UxsrjQk8AgIk3Fddr0ScDz2
+					wIliUxEm0QrgYH9J/prxE9jjtcDtI41IW6J/
+					VPt7cb4Bh+/5dWC9krLiHT8oY54= )
+			86400	NSEC	ns.example.edu. A RRSIG NSEC
+			86400	RRSIG	NSEC 8 2 86400 (
+					20260522121054 20260422121054 45111 example.edu.
+					bKBuwgiVioXHLYm5AsgwnGePUM1tJTPHYuQE
+					JHpCABW3EEs2iZMUuWujkOQhhPnoISr0eEQ/
+					tsccgkv1xe1U3gr4z6cxShCSC6GeAkiFMmJf
+					hLce/Em7RAkfL33LoJsN9qrNGjJB28ckP3rE
+					GtdDl0jeB80tioGAIw0wz32h9Wk= )
+ns.example.edu.		259200	IN A	10.9.0.65
+			259200	RRSIG	A 8 3 259200 (
+					20260522121054 20260422121054 45111 example.edu.
+					YfrlrZXgPdNc72R2DbgnQrxOGn/NCY2JlMSk
+					L5s14t2ailxmqcb3eY4vvIZFDRMugCO+Tyry
+					t7lN4RlBZC6dpXlDW7RlDX/syQTn4ygQbFMd
+					DgtRpAiVYKFl19NsaK85yM1+ZnQmL5jgdZfk
+					x8g4f+giL255T3wrN9ACO8AURk8= )
+			86400	NSEC	www.example.edu. A RRSIG NSEC
+			86400	RRSIG	NSEC 8 3 86400 (
+					20260522121054 20260422121054 45111 example.edu.
+					lsWc9iuUnhcKfKiMIXMzt9kzRmiTIitzL9yc
+					o50yk+fUu2JXdp/W14de5/pbaBr/7RwUVGV8
+					JtayVfHFKWSKtZKuU4ZC+XfZ585fmKGA9zJa
+					5/KAN+nbSyChhoBo2axRNHW4nzQnL0of20bh
+					3JZe5sQDdiGjeTsrdVZExGD9DIA= )
+www.example.edu.	259200	IN A	1.2.3.5
+			259200	RRSIG	A 8 3 259200 (
+					20260522121054 20260422121054 45111 example.edu.
+					kbA2/T4kPCUvkxzIdzIZymnUaS/tU3DYrE6n
+					hOjOppNaUthsqVvZubqxP6fbTqqfhmMKtykP
+					8v7NFsAPswLrjJmwtqwWXGhQVp5V+VQWIFKD
+					I9PNyCNCJe7R6cM6Ruu+1Yi1jmYDqT76Fj0S
+					JTF927WSRMbfD6ACeOYP3mKqL7s= )
+			86400	NSEC	xyz.example.edu. A RRSIG NSEC
+			86400	RRSIG	NSEC 8 3 86400 (
+					20260522121054 20260422121054 45111 example.edu.
+					UrJUNtWHevVxHdx4WmEtsb1DkGX08V/ChZIF
+					ENMmGS8C9DtkJJ2VYNsQeusLdpNHVX6sP+lD
+					nr8CRdERKEgGj4Sm2O/npqswziOf51VMkj4e
+					0X1Gi2iWuyt/vEgRZPX2cMjCyysy0PpOU6Xw
+					Pa0z81cqtajPVE8rT6YU35bK/4s= )
+xyz.example.edu.	259200	IN A	1.2.3.6
+			259200	RRSIG	A 8 3 259200 (
+					20260522121054 20260422121054 45111 example.edu.
+					WRubntSnrtlCOTBE7K7WaLbUUJFerz4r8d90
+					fLIjl25z49GRqWCk3VGjXBgzsStqzd6vxAKU
+					B2NswzGnXjWycuPod61phMHeToUr+H83QltY
+					CkqdGZvbY5cQc4T85f5gnYjLiTCG9/lh6DiI
+					I96N4vlX/mT2rAiPMVqFICAuvyA= )
+			86400	NSEC	example.edu. A RRSIG NSEC
+			86400	RRSIG	NSEC 8 3 86400 (
+					20260522121054 20260422121054 45111 example.edu.
+					DiU9bLcIWGqi1ADzxCm9mSv+jHX+jKz4/VyJ
+					JDCV79Ut7KAA3ymjRFM3jCGSfBfLEACrix5D
+					5uX/lSxh4dTyZ69hSo0zmjnMc1IsNY3WJRht
+					XacEhNQJPQwoxt0EQ4syO3j/1b+Cu6dcYXxG
+					sBhRAzer50d/wgHjdoCtSapALkc= )

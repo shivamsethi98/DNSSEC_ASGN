@@ -1,0 +1,92 @@
+services:
+  # This image will serve as the base for the other images
+  # We do this to avoid making too many image pulls from 
+  # the Docker Hub, which has set limit for anonymous users.  
+  # This container will exit as soon as it starts.
+  seed_base_bind:
+    platform: linux/amd64
+    build: ./base_image
+    image: seed-base-image-bind
+    container_name: seed-base-bind
+    command: " echo 'exiting ...' "
+
+  spare_nameserver:
+    platform: linux/amd64
+    build:
+        context: ./nameserver
+        args:
+            BIND_CONF_DIR: edu.smith2022
+    image: spare-nameserver
+    container_name: spare-edu-10.9.0.66
+    tty: true
+    networks:
+      seed-net:
+        ipv4_address: 10.9.0.66
+
+  example_edu_server:
+    platform: linux/amd64
+    build:
+        context: ./nameserver
+        args:
+            BIND_CONF_DIR: edu.example
+    image: example-edu-server
+    container_name: example-edu-10.9.0.65
+    tty: true
+    networks:
+      seed-net:
+        ipv4_address: 10.9.0.65
+
+  edu_server:
+    platform: linux/amd64
+    build:
+        context: ./nameserver
+        args:
+            BIND_CONF_DIR: edu
+    image: edu-server
+    container_name: edu-10.9.0.60
+    tty: true
+    networks:
+      seed-net:
+        ipv4_address: 10.9.0.60
+
+  root_server:
+    platform: linux/amd64
+    build:
+        context: ./nameserver
+        args:
+            BIND_CONF_DIR: root
+    image: root-server
+    container_name: root-10.9.0.30
+    tty: true
+    networks:
+      seed-net:
+        ipv4_address: 10.9.0.30
+
+  local_dns_server:
+    platform: linux/amd64
+    build: ./local_dns_server
+    image: local-dns-server
+    container_name: local-dns-10.9.0.53
+    tty: true
+    networks:
+      seed-net:
+        ipv4_address: 10.9.0.53
+
+  user:
+    platform: linux/amd64
+    build: ./user
+    image: seed-user
+    container_name: user-10.9.0.5
+    tty: true
+    cap_add:
+           - ALL
+    networks:
+      seed-net:
+        ipv4_address: 10.9.0.5
+
+networks:
+    seed-net: 
+      ipam:
+        config:
+        - subnet: 10.9.0.0/24
+

@@ -1,0 +1,106 @@
+; File written on Wed Apr 22 18:42:32 2026
+; dnssec-signzone version 9.20.22
+.			259200	IN SOA	root-ns1.net. admin.root-ns1.net. (
+					2008111003 ; serial
+					28800      ; refresh (8 hours)
+					7200       ; retry (2 hours)
+					2419200    ; expire (4 weeks)
+					86400      ; minimum (1 day)
+					)
+			259200	RRSIG	SOA 8 0 259200 (
+					20260522121232 20260422121232 2935 .
+					uM9o9rMQ7XJnKlftxeGFiNL0XRPFYGzBVD8w
+					DK3DJYWPDEuEr82hYglhuTRjqokNdDyxJ3h6
+					rl2pL54wQbZiDSJ63a/0UhpVGnMz6Byc9wC/
+					MX6mQ1++tBA4my+bGuzQCU8ebIGF5MGl87TW
+					ZrQp2aPJcUfLgBf+Rw6LDgV0lZo= )
+			259200	NS	root-ns1.net.
+			259200	RRSIG	NS 8 0 259200 (
+					20260522121232 20260422121232 2935 .
+					jUFigQqyJ1E7T9h0YTVTHZRPR8UdFYJuYAA2
+					UX3JPpF8yau8iLsyzCobpaiRkgYBZFWalrtB
+					5nXanUxw1VDJWT49mkpQ+DXndbjHLupxt/Cc
+					FciQnub7FkRIjlHZL7wobuq4V20eRKCKuTOF
+					cTV7kCxsVHcZDt1moUa5F4wy/OE= )
+			86400	NSEC	edu. NS SOA RRSIG NSEC DNSKEY
+			86400	RRSIG	NSEC 8 0 86400 (
+					20260522121232 20260422121232 2935 .
+					b+2MGyQ94QTfYTW+0e081MJ67QT8c+iSLx3j
+					Jc9oyet6ILHT73lv5GargarkruzCH5FXz6n5
+					b4mz6azX0l1waTDK+Xrv3EV9y9kGEsiUD+5K
+					+1i1/xZ6/aSjmQOJg/LbpgweaWnhCagUfGen
+					Qjaxk7ghkvSg2ciMk4OatmDeAhI= )
+			259200	DNSKEY	257 3 8 (
+					AwEAAe5X7hlOXCCDTNbkgHXC88fYJjk9PP8S
+					Pk2UXKj9dRoSTcT6tUDYve/iZ4KRxTjdl6J4
+					aribe+B6i1A9z8xezOJD7XDDJogWN7KNYuxD
+					246RZ8K6f8Gvr/J/yMeTwUnkLKryavrog1To
+					/2UHSjGA/zIHGsObXXjllIgE7KpZhg8u3pYv
+					3/miLDHWhkiC0igLZjFrtiU6hEJMVozhOMje
+					qeOtEjaCWVa8jQ/PmltKK894/GkB66nwXpVA
+					MiMuudVm3+8sG1yU2Bbx4iJ/wEKflpl9sca8
+					T6piELcQQixgnIYhdZxRheBDMlUO0VGYlzLk
+					BLWtuiS2j6d7yS5nrYrkGys=
+					) ; KSK; alg = RSASHA256 ; key id = 50150
+			259200	DNSKEY	256 3 8 (
+					AwEAAeJo0DYyhqPcG+Q2XK076Xmg5DI9l3fm
+					On4FGYpSAnYd7JO8iEjL8nW0r2h0tPBn3ZHV
+					/K9z3X7L20MrTHwTwirUDh0Wxgm5titOYgq8
+					e4oyigEzsOB/Rdl8f+bOzWwjrzKR68948w6c
+					EPT54sH71TjqrWNYkvJ9X9tyR9iqdQwt
+					) ; ZSK; alg = RSASHA256 ; key id = 2935
+			259200	RRSIG	DNSKEY 8 0 259200 (
+					20260522121232 20260422121232 50150 .
+					fAR++W2IgsEfrk6XXOJ0VnDe79i95CffGLki
+					HwaWQGHRZZVsD7A269UbkruFpaoXrFBYsCyZ
+					W4dHHjjimFzFd2P84Evg00g9myGFc9EzLXW6
+					qj3EVMQg0lD9dHux1bMJUOZg4ZmVNyXIO2DM
+					kNNCV9vS2lEyZwwsM+pkddkAKvCQSR3PkvtV
+					1LpsvQna1JtK9aHb7C9/ILOqZoYnc7D04tKu
+					WBbr5HrMeMGUi4I8/issGNvAqz7c8EITwRup
+					mTdzcfVAwehZj+mhlGAJd8/ZRNNO/7egOYqn
+					upFdoYXEoJwmLTgBgIzwwBJ7pJnZOCf3vRW/
+					a4tAA47Mldl2qCv/vA== )
+			259200	RRSIG	DNSKEY 8 0 259200 (
+					20260522121232 20260422121232 2935 .
+					d/mCQ9BoWk0VGhfWZCNL2babOd1+CSChwJrm
+					IzDiVx52m814eU94/evSttxlb5f6hieDU0oZ
+					AnHidnFTj/JZCRCP46QsCmNiOfBreobeIMrE
+					UV0y7M9EaKLFDzSGDfWsUPFX6D1j0pwQ2iu4
+					oV7u2i8CZdeDp0MkVuqssepSfug= )
+edu.			259200	IN NS	ns1.edu.
+			259200	DS	55091 8 2 (
+					360DF62B7A8B901EEADAE47AFC25C81AAEB4
+					BFAEFA03FD446D9B8A2DCCA62AAA )
+			259200	RRSIG	DS 8 1 259200 (
+					20260522121232 20260422121232 2935 .
+					snbFBoFq8yEE/cyla+GVMGT6BLc1X1ENl7p+
+					Ef3ZdjTU6YtrNWHn/dk58xyWy1TCsjyQdeeu
+					u1nE7SmcuqueVPkVAN+c1sXhRbddnUUB8+/z
+					Xew5ncAggmhXKXNU76qu+OTOy0tW6ORJVqw7
+					qeGpkqOpqNgtiKiU/qWZUwteM98= )
+			86400	NSEC	root-ns1.net. NS DS RRSIG NSEC
+			86400	RRSIG	NSEC 8 1 86400 (
+					20260522121232 20260422121232 2935 .
+					JV42/rv36kDpqvQQMPD056wIxOogPglLyPMq
+					MlVUKa3wIkzvwVsKGd/1/Iew6g1fdjxk+P0s
+					68DlnUa3j2E46vGajvXl4qPxGWNqfpjs+Pbp
+					SUzk1F1OpMcZh9c30q0BjlKocBC3XhGERYV6
+					Z6yrU0oOvcU4kaAup19RWPwuxmA= )
+ns1.edu.		259200	IN A	10.9.0.60
+root-ns1.net.		259200	IN A	10.9.0.30
+			259200	RRSIG	A 8 2 259200 (
+					20260522121232 20260422121232 2935 .
+					sZWD3jSDz7goKCUPbyKD17EGYxFJ5y0EUBOv
+					DSF8yLVbFou1x7Sa+BvYp3CPcI2OsvBSXaao
+					wVdF4QqamkzPwcwKf10N/v1QTG0kKs2bARUL
+					W3C1xIVzY9QR1w7Z14qAmUAo4CiS7QRn6wFg
+					2rRSBi9KwbU3igctGo5LY4H0zh0= )
+			86400	NSEC	. A RRSIG NSEC
+			86400	RRSIG	NSEC 8 2 86400 (
+					20260522121232 20260422121232 2935 .
+					abCu3EM567PUq85T1bxrlrIiniF0vFLl6irv
+					m2jM7DTAD8lu111r9qj+0XrhpDuO+gf776vz
+					Mc3E3eMlQwW4CjaEfUJCwnisgB9lTN5DQOQT
+					FIt1WGMW7Ajxoxaf50TCPiNUB4L6Iy6gyavM
+					GuUr3gH3N7vMwW/nKIxSn1LPqE8= )

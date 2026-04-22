@@ -1,0 +1,12 @@
+options {
+	directory "/var/cache/bind";
+
+        recursion yes;
+	allow-query { any; };
+        dnssec-validation yes;
+        dump-file "/var/cache/bind/dump.db";
+};
+
+trust-anchors {
+        . static-key 257 3 8 "AwEAAe5X7hlOXCCDTNbkgHXC88fYJjk9PP8SPk2UXKj9dRoSTcT6tUDY ve/iZ4KRxTjdl6J4aribe+B6i1A9z8xezOJD7XDDJogWN7KNYuxD246R Z8K6f8Gvr/J/yMeTwUnkLKryavrog1To/2UHSjGA/zIHGsObXXjllIgE 7KpZhg8u3pYv3/miLDHWhkiC0igLZjFrtiU6hEJMVozhOMjeqeOtEjaC WVa8jQ/PmltKK894/GkB66nwXpVAMiMuudVm3+8sG1yU2Bbx4iJ/wEKf lpl9sca8T6piELcQQixgnIYhdZxRheBDMlUO0VGYlzLkBLWtuiS2j6d7 yS5nrYrkGys=";
+};

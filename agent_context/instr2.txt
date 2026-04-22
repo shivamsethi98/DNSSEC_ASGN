@@ -1,0 +1,5 @@
+Dear all,
+
+The local DNSSEC-enabled environment setup is intentional because it helps you understand how DNSSEC actually works end-to-end, not just how to query it. After setting up the environment, you should use the scripts you created in Q1-Q4 for further tasks.
+
+Please don't try to find workarounds for the local environment; you need to setup an actual local DNSSEC-enabled environment. For your reference, we have given the SEED Labs example - however, it's up to you which environment you go with.

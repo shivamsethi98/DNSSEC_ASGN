@@ -1,0 +1,26 @@
+$TTL 3600
+@       IN      SOA   ns1.edu. admin.ns1.edu. (
+                2008111002
+                8H
+                2H
+                4W
+                1D)
+
+; Records for this nameserver
+@                       IN      NS   ns1.edu.
+ns1.edu.                IN      A    10.9.0.60
+
+
+; Real records for syr.edu (insecure delegation — no DS)
+syr.edu.                IN      NS   ns1.syr.edu.
+ns1.syr.edu.            IN      A    128.230.12.8
+
+; Secure delegation for example.edu
+example.edu.            IN      NS   ns.example.edu.
+ns.example.edu.         IN      A    10.9.0.65
+example.edu.		IN DS 8206 8 2 689629C79179D19A0A81EF9A2AC5C0251D494AD2F4D8BE796F7B7642 2DADBAA1
+
+; Secure delegation for smith2022.edu
+smith2022.edu.          IN      NS   ns.smith2022.edu.
+ns.smith2022.edu.       IN      A    10.9.0.66
+smith2022.edu.		IN DS 37285 8 2 11B988372DC7409DFC836C61C449C6F943FEF123D3FDC7C592006E86 3AED648C
