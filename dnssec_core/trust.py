@@ -88,6 +88,12 @@ class ResolutionResult:
     path: list = field(default_factory=list)    # list of zone names traversed
     hops: list = field(default_factory=list)    # list of HopResult
     error: str = ""
+    # Denial of existence fields
+    exists: bool = True
+    nxdomain: bool = False
+    nodata: bool = False
+    denial_type: str = ""
+    denial_proof_valid: bool = False
 
 
 # ---------------------------------------------------------------------------
@@ -209,7 +215,7 @@ def resolve_with_dnssec(domain, rdtype="A", root_server=None, trust_anchor=None)
                     )
                     final_rcode = get_rcode(final_response)
 
-                    if final_rcode != "NOERROR":
+                    if final_rcode != "NOERROR" and final_rcode != "NXDOMAIN":
                         hop.error = f"Final query returned {final_rcode}"
                         result.hops.append(hop)
                         result.path.append(str(zone_name).rstrip('.') or ".")
@@ -220,6 +226,27 @@ def resolve_with_dnssec(domain, rdtype="A", root_server=None, trust_anchor=None)
                         final_response, domain_name, rdtype_enum,
                         section=final_response.answer,
                     )
+                    
+                    if final_rcode == "NXDOMAIN" or (final_rcode == "NOERROR" and not ans_rrset):
+                        # Handle Denial of Existence
+                        result.exists = False
+                        if final_rcode == "NXDOMAIN":
+                            result.nxdomain = True
+                        else:
+                            result.nodata = True
+                            
+                        from dnssec_core.nsec import verify_denial_proof
+                        denial_res = verify_denial_proof(domain_name, rdtype_enum, final_response, child_dnskey, zone_name, result.nxdomain, result.nodata)
+                        result.denial_type = denial_res.denial_type
+                        result.denial_proof_valid = denial_res.proof_valid
+                        hop.steps.extend(denial_res.steps)
+                        if not denial_res.proof_valid:
+                            hop.error = denial_res.error
+                        result.dnssec_verified = denial_res.proof_valid
+                        result.hops.append(hop)
+                        result.path.append(str(zone_name).rstrip('.') or ".")
+                        break
+                        
                     ans_rrsig = extract_rrsig(
                         final_response, domain_name, rdtype_enum,
                         section=final_response.answer,
@@ -320,7 +347,7 @@ def resolve_with_dnssec(domain, rdtype="A", root_server=None, trust_anchor=None)
                 )
                 final_rcode = get_rcode(final_response)
 
-                if final_rcode != "NOERROR":
+                if final_rcode != "NOERROR" and final_rcode != "NXDOMAIN":
                     hop.error = f"Final query returned {final_rcode}"
                     result.hops.append(hop)
                     result.path.append(str(zone_name).rstrip('.') or ".")
@@ -331,6 +358,25 @@ def resolve_with_dnssec(domain, rdtype="A", root_server=None, trust_anchor=None)
                     final_response, domain_name, rdtype_enum,
                     section=final_response.answer,
                 )
+                
+                if final_rcode == "NXDOMAIN" or (final_rcode == "NOERROR" and not ans_rrset):
+                    # Handle Denial of Existence
+                    result.exists = False
+                    if final_rcode == "NXDOMAIN":
+                        result.nxdomain = True
+                    else:
+                        result.nodata = True
+                        
+                    from dnssec_core.nsec import verify_denial_proof
+                    denial_res = verify_denial_proof(domain_name, rdtype_enum, final_response, child_dnskey, zone_name, result.nxdomain, result.nodata)
+                    result.denial_type = denial_res.denial_type
+                    result.denial_proof_valid = denial_res.proof_valid
+                    hop.steps.extend(denial_res.steps)
+                    if not denial_res.proof_valid:
+                        hop.error = denial_res.error
+                    result.dnssec_verified = denial_res.proof_valid
+                    break
+                    
                 ans_rrsig = extract_rrsig(
                     final_response, domain_name, rdtype_enum,
                     section=final_response.answer,
@@ -381,10 +427,13 @@ def resolve_with_dnssec(domain, rdtype="A", root_server=None, trust_anchor=None)
         hop.dnskey_validated and (hop.ds_validated or i == 0)
         for i, hop in enumerate(result.hops)
     )
-    # Also check that the final hop has a verified RRSIG
+    # Also check that the final hop has a verified RRSIG, or a valid denial proof
     if result.hops:
         final_hop = result.hops[-1]
-        all_ok = all_ok and final_hop.rrsig_validated
+        if result.exists:
+            all_ok = all_ok and final_hop.rrsig_validated
+        else:
+            all_ok = all_ok and result.denial_proof_valid
 
     result.dnssec_verified = all_ok
     return result

@@ -22,7 +22,6 @@
 ├── q2_resolve.py          # Q2: Recursive resolver with DNSSEC
 ├── q3_denial.py           # Q3: Authenticated denial of existence
 ├── q4_keylife.py          # Q4: Key lifecycle analyzer
-├── q5_tamper.py           # Q5: Tampering detection (SEED Lab)
 ├── requirements.txt       # Python dependencies
 └── README.md              # This file
 ```
@@ -101,18 +100,16 @@ python q4_keylife.py example.edu --server 10.9.0.53
 python q4_keylife.py smith2022.edu --server 10.9.0.53
 ```
 
-### Q5: Tampering Detection (SEED Lab)
+## Architecture
 
-Demonstrates DNSSEC tampering detection. Requires a local SEED Lab environment.
+### Q5: Tampering Detection (Local Lab)
+
+Test how the validator behaves when DNS records are modified but signatures remain invalid. Use `q1_validate.py` or `q2_resolve.py` against a tampered zone to observe the cryptographic failure.
 
 ```bash
-python q5_tamper.py <domain> <record_type> --server <LOCAL_DNS_IP>
-
-# Example (with SEED Lab):
-python q5_tamper.py example.edu A --server 10.9.0.53
+# Example (after tampering with example.edu A record in Labsetup):
+python q1_validate.py example.edu A --server 10.9.0.53
 ```
-
-## Architecture
 
 The `dnssec_core` module is the shared library used by all questions:
 

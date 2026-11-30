@@ -466,3 +466,40 @@ def _find_zone_from_authority(response, query_name):
 
     # Fall back to the parent of the query name
     return query_name.parent()
+
+
+def verify_denial_proof(domain_name, rdtype_enum, response, dnskey_rrset, zone_name, is_nxdomain, is_nodata):
+    """
+    Validate NSEC/NSEC3 denial proof directly from a pre-fetched response.
+    Used by the recursive resolver.
+    """
+    result = DenialResult(query_domain=str(domain_name), query_type=dns.rdatatype.to_text(rdtype_enum))
+    result.exists = False
+    result.nxdomain = is_nxdomain
+    result.nodata = is_nodata
+    
+    nsec_records, nsec3_records = _extract_denial_records(response)
+    
+    if not nsec_records and not nsec3_records:
+        result.error = "No NSEC/NSEC3 records in response"
+        result.steps.append(ValidationStep(
+            description="No denial proof records",
+            success=False,
+            detail="Authority section contains no NSEC or NSEC3"
+        ))
+        return result
+        
+    if nsec_records:
+        result.denial_type = "NSEC"
+        result.proof_valid = _validate_nsec_proof(
+            domain_name, rdtype_enum, nsec_records, response,
+            dnskey_rrset, zone_name, result
+        )
+    elif nsec3_records:
+        result.denial_type = "NSEC3"
+        result.proof_valid = _validate_nsec3_proof(
+            domain_name, rdtype_enum, nsec3_records, response,
+            dnskey_rrset, zone_name, result
+        )
+        
+    return result
